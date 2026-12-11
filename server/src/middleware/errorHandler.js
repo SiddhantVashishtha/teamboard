@@ -19,7 +19,7 @@ const errorHandler = (err, req, res, next) => {
   if (err.name === 'CastError') error = handleCastError(err);
   else if (err.code === 11000) error = handleDuplicateKey(err);
   else if (err.name === 'ValidationError') error = handleValidationError(err);
-
+  else if (err.type === 'entity.parse.failed') error = new AppError('Invalid JSON in request body', 400);
   const statusCode = error.statusCode || 500;
   const isProduction = process.env.NODE_ENV === 'production';
 
