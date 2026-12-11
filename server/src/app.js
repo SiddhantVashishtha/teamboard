@@ -1,3 +1,5 @@
+const notFound = require('./middleware/notFound');
+const errorHandler = require('./middleware/errorHandler');
 const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
@@ -13,5 +15,6 @@ if (process.env.NODE_ENV !== 'test') app.use(morgan('dev'));
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok' });
 });
-
+app.use(notFound);
+app.use(errorHandler);
 module.exports = app;
