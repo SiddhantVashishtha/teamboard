@@ -3,6 +3,8 @@ const User = require('../models/User');
 const AppError = require('../utils/AppError');
 const { signToken } = require('../utils/token');
 
+const DUMMY_HASH = bcrypt.hashSync('dummy-password', 12);
+
 const publicUser = (user) => ({
   id: user._id,
   name: user.name,
@@ -19,8 +21,11 @@ const register = async (req, res) => {
 const login = async (req, res) => {
   const { email, password } = req.body;
   const user = await User.findOne({ email }).select('+passwordHash');
-  const ok = user && (await bcrypt.compare(password, user.passwordHash));
-  if (!ok) throw new AppError('Invalid email or password', 401);
+  const match = await bcrypt.compare(
+    password,
+    user ? user.passwordHash : DUMMY_HASH
+  );
+  if (!user || !match) throw new AppError('Invalid email or password', 401);
   res.json({ token: signToken(user._id), user: publicUser(user) });
 };
 
