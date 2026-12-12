@@ -5,6 +5,7 @@ const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
 const morgan = require('morgan');
+const projectRoutes = require('./routes/projectRoutes');
 
 const app = express();
 
