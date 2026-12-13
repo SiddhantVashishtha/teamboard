@@ -120,7 +120,8 @@ Testing was done manually with Thunder Client against the running API, using two
 Automated API integration tests are also included in `server/tests/api.test.js` (using Node's built-in `node:test` runner and Supertest against the Express app) and can be run with:
 
 ```bash
-npm test --prefix server
+npm test --prefix server 
+```
 
 
 ## AI development experience (Code0)
