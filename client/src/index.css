@@ -1,111 +1,27 @@
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
-
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
-}
-
-body {
-  margin: 0;
-}
-
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-}
-
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
-}
-
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
-}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #f4f5f7; color: #172b4d; }
+.navbar { display: flex; justify-content: space-between; align-items: center; padding: 12px 24px; background: #0747a6; color: #fff; }
+.navbar .brand { color: #fff; font-weight: 700; text-decoration: none; }
+.page { max-width: 1200px; margin: 0 auto; padding: 24px; }
+.auth { max-width: 360px; margin: 80px auto; text-align: center; }
+.stack { display: flex; flex-direction: column; gap: 10px; }
+.row { display: flex; gap: 8px; align-items: center; margin: 12px 0; }
+.wrap { flex-wrap: wrap; }
+input, select, button { padding: 8px 10px; border: 1px solid #c1c7d0; border-radius: 4px; font: inherit; }
+button { background: #0052cc; color: #fff; border: 0; cursor: pointer; }
+button:disabled { opacity: 0.6; }
+button.danger { background: #de350b; margin-left: 8px; }
+button.link { background: none; color: #0052cc; margin-top: 12px; }
+.error { color: #de350b; }
+.list { list-style: none; padding: 0; }
+.list li { background: #fff; padding: 10px 14px; margin-bottom: 8px; border-radius: 4px; }
+.badge { background: #dfe1e6; padding: 2px 8px; border-radius: 10px; font-size: 12px; margin-left: 6px; }
+.badge.high { background: #ffbdad; }
+.badge.medium { background: #fff0b3; }
+.badge.low { background: #abf5d1; }
+.board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 16px 0 28px; }
+.column { background: #ebecf0; border-radius: 6px; padding: 10px; min-height: 160px; }
+.column h3 { margin: 0 0 10px; font-size: 14px; }
+.card { background: #fff; border-radius: 4px; padding: 10px; margin-bottom: 8px; display: flex; flex-direction: column; gap: 6px; }
+.meta { display: flex; gap: 8px; flex-wrap: wrap; font-size: 12px; }
+@media (max-width: 800px) { .board { grid-template-columns: 1fr; } }
