@@ -1,3 +1,5 @@
+const { createTask, listTasks } = require('../controllers/taskController');
+const { createTaskSchema } = require('../validators/taskSchemas');
 const express = require('express');
 const {
   createProject,
@@ -20,7 +22,6 @@ const {
 } = require('../validators/projectSchemas');
 
 const router = express.Router();
-
 router.use(protect);
 
 router
@@ -47,5 +48,8 @@ router.patch(
   updateMemberRole
 );
 router.delete('/:id/members/:userId', projectAccess('owner'), removeMember);
-
+router
+  .route('/:id/tasks')
+  .post(projectAccess('owner', 'member'), validate(createTaskSchema), createTask)
+  .get(projectAccess(), listTasks);
 module.exports = router;

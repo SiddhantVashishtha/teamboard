@@ -1,6 +1,7 @@
 const Project = require('../models/Project');
 const User = require('../models/User');
 const AppError = require('../utils/AppError');
+const Task = require('../models/Task');
 
 const createProject = async (req, res) => {
   const { name, description } = req.body;
@@ -39,7 +40,7 @@ const updateProject = async (req, res) => {
 };
 
 const deleteProject = async (req, res) => {
-  // TODO: once tasks, comments and activity exist, delete them here too.
+  await Task.deleteMany({ project: req.project._id });
   await req.project.deleteOne();
   res.status(204).send();
 };
