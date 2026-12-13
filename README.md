@@ -125,6 +125,7 @@ Code0 tasks, with full prompts and what I verified in [notes.md](notes.md):
 
 1. **Root `.gitignore`.** Code0 inspected the repo with read-only commands, proposed the file, and I approved the write after reading the diff. I verified it with `git status -uall` and `git check-ignore -v server/.env`.
 2. **Security review of the auth code.** Code0 was used as a security-review sub-agent that raised three findings. I checked each against the code. Two were real and I fixed them (login rate limiting, equal-time password comparison for unknown emails). The other two were documented as limitations. I confirmed the fix with an 11th-request 429 test.
+3. **Authorization review of task routes and controller.** Code0 delegated to a sub-agent to audit `taskAccess.js` and `taskController.js` against the permission matrix in `docs/PLAN.md`, then directly inspected the routes, models, and schemas to confirm line-level behavior. It verified no role can bypass the matrix, while flagging an ambiguity in how "own tasks" is defined (currently enforced as `createdBy` rather than assignee).
 
 
 ## Known limitations

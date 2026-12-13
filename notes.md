@@ -39,3 +39,11 @@
   - assigning a non-member returns 400; assigning a member returns 200
   - a member cannot delete another user's task (403), can delete their own (204); the owner can delete any task (204)
   - Not tested: filters and search, and the cascade delete of tasks.
+
+### Task 3: authorization review of task middleware and controller
+- Prompt: "Review server/src/middleware/taskAccess.js and server/src/controllers/taskController.js against the permission matrix in docs/PLAN.md. Can any role do something the matrix forbids?"
+- What Code0 did: delegated the initial audit to a sub-agent, ran read-only `git status` and `rg` searches across models, routes, and schemas (`taskRoutes.js`, `projectAccess.js`, `Task.js`, `Project.js`, `taskSchemas.js`), and cross-checked `taskAccess.js` and `taskController.js` directly against `docs/PLAN.md`.
+- Permissions: read-only file views, ripgrep searches, and non-mutating PowerShell status/file checks only; no file writes or edits requested.
+- What I verified myself: confirmed Viewer write/delete blocks in `taskRoutes.js:14-17`, Member `createdBy` ownership checks on delete in `taskController.js:70-77`, and Owner overrides across both files.
+- Gaps I noticed: `docs/PLAN.md` says "own tasks" without specifying whether ownership means task creator (`createdBy`) or assignee (`assignedTo`); code currently enforces `createdBy`.
+- Outcome: authorization logic matches the matrix with no privilege-escalation paths; noted the "own tasks" terminology in `docs/PLAN.md` for clarification.
