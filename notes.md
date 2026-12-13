@@ -1,6 +1,9 @@
 ## Setup problems I solved
 - Gemini Pro isn't a supported Code0 agent, so I installed GitHub Copilot CLI (Free plan) and Code0 detected it.
 - Windows cmd doesn't support `mkdir -p` or brace expansion, so I used plain `mkdir` with backslashes.
+- Atlas rejected the connection after my PC restarted because my IP had changed. Fixed by adding my current IP under Network Access.
+- A route returned 404 even though the code was correct, because the running server had old code loaded. I added a temporary `console.log` printing the router's layer count (7) to confirm the new route was registered, restarted the server, and removed the log.
+- `PUT /api/tasks/:id/status` returned 404 because the route is `PATCH`. Fixed the method in the request.
 
 ## Code0 usage log
 
@@ -13,7 +16,7 @@
 - Outcome: safe to make the first commit.
 
 ## Other help (not Code0)
-- `app.js`, `server.js` and `db.js` were written following guidance from an Claude in a separate planning chat. I typed them myself and tested them: MongoDB connected and `GET /api/health` returned `{"status":"ok"}`.
+- `app.js`, `server.js` and `db.js` were written following guidance from Claude in a separate planning chat. I typed them myself and tested them: MongoDB connected and `GET /api/health` returned `{"status":"ok"}`.
 
 - Auth (User model, validate middleware, zod schemas, JWT token util, auth controller, protect middleware, auth routes) was written. I typed it and verified it with 8 Thunder Client requests: register 201, duplicate 409, bad input 400, login 200, wrong password 401, `/me` without token 401, `/me` with token 200, `/me` with a garbage token 401. I also checked in Atlas that the stored password is a bcrypt hash.
 
@@ -27,3 +30,12 @@
 - Accepted: rate limiting on login and register (express-rate-limit, 10 per 15 min); dummy bcrypt comparison for unknown emails.
 - Not fixed, documented as limitations: token revocation, registration enumeration.
 - Outcome: tested that the 11th login attempt returns 429 and that login still returns 200 and 401 correctly.
+
+- Projects and members (Project model with embedded members and roles, zod schemas, `projectAccess(...roles)` middleware, controller, routes) were written following the mentor chat. I typed them. They were exercised through the task tests below (create project, add a viewer, promote to member); I did not run a separate full test pass on the project routes.
+- Tasks (Task model, zod schemas, `taskAccess(...roles)` middleware, controller, task routes, nested project routes, cascade delete of tasks in `deleteProject`) were written following the mentor chat. I typed them and verified them in Thunder Client with two users, A (owner) and B (viewer, later member):
+  - viewer cannot create a task (403) or change status (403); viewer can list tasks (200)
+  - owner creates a task (201), changes status (200), edits a task (200)
+  - invalid status returns 400; invalid id returns 400; no token returns 401
+  - assigning a non-member returns 400; assigning a member returns 200
+  - a member cannot delete another user's task (403), can delete their own (204); the owner can delete any task (204)
+  - Not tested: filters and search, and the cascade delete of tasks.
