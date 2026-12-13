@@ -26,7 +26,7 @@ A small project-management tool (a mini Jira) built with the MERN stack. Users r
 - **Database:** MongoDB Atlas
 - **Security and validation:** bcryptjs, jsonwebtoken, helmet, cors, zod, express-rate-limit
 - **Tooling:** nodemon, ESLint
-- **Features Used:** Code0 
+- **AI Tooling:** Code0 VS Code Extension (GitHub Copilot CLI agent)
 
 ## Architecture
 ```
@@ -112,10 +112,15 @@ Open http://localhost:5173, register an account, create a project, add tasks, an
 | Projects | ![Projects](docs/screenshots/projects.png) |
 | Board | ![Board](docs/screenshots/board.png) |
 | Viewer role (no edit controls) | ![Viewer](docs/screenshots/viewer.png) |
-| Viewer board | ![Forbidden](docs/screenshots/viewerboard.png) |
+| Viewer board | ![Viewer Board](docs/screenshots/viewerboard.png) |
 
 ## Testing
 Testing was done manually with Thunder Client against the running API, using two users (an owner and a viewer who was later promoted to member), plus clicking through the UI. Covered: registration and login (success, duplicate, invalid input, wrong password, rate limit), protected routes (no token, invalid token), role enforcement on projects and tasks (viewer cannot create, edit or delete; member can delete only their own tasks; owner can delete any), invalid ids, status validation and assignee validation. The full log is in [notes.md](notes.md).
+
+Automated API integration tests are also included in `server/tests/api.test.js` (using Node's built-in `node:test` runner and Supertest against the Express app) and can be run with:
+
+```bash
+npm test --prefix server
 
 
 ## AI development experience (Code0)
@@ -124,8 +129,9 @@ I used the Code0 VS Code extension with GitHub Copilot CLI (Free plan) as its ag
 Code0 tasks, with full prompts and what I verified in [notes.md](notes.md):
 
 1. **Root `.gitignore`.** Code0 inspected the repo with read-only commands, proposed the file, and I approved the write after reading the diff. I verified it with `git status -uall` and `git check-ignore -v server/.env`.
-2. **Security review of the auth code.** Code0 was used as a security-review sub-agent that raised three findings. I checked each against the code. Two were real and I fixed them (login rate limiting, equal-time password comparison for unknown emails). The other two were documented as limitations. I confirmed the fix with an 11th-request 429 test.
+2. **Security review of the auth code.** Code0 was used as a security-review sub-agent that raised 4 findings. I checked each against the code. Two were real and I fixed them (login rate limiting, equal-time password comparison for unknown emails). The other two were documented as limitations. I confirmed the fix with an 11th-request 429 test.
 3. **Authorization review of task routes and controller.** Code0 delegated to a sub-agent to audit `taskAccess.js` and `taskController.js` against the permission matrix in `docs/PLAN.md`, then directly inspected the routes, models, and schemas to confirm line-level behavior. It verified no role can bypass the matrix, while flagging an ambiguity in how "own tasks" is defined (currently enforced as `createdBy` rather than assignee).
+4. **Automated API integration tests (`server/tests/api.test.js`).** Code0 inspected `server/package.json`, `app.js`, `db.js`, and the route files, proposed a test plan (which I adjusted to avoid installing `mongodb-memory-server`), and generated a 4-suite `node:test` + Supertest integration file plus the `npm test` script. I verified the test code, confirmed cleanup hooks removed test-prefixed records without touching real data, and ran `npm test --prefix server` to confirm all 4 suites pass and exit cleanly.
 
 
 ## Known limitations
